@@ -1,0 +1,44 @@
+div{
+    border: 2px solid red;
+    height: 100px;
+    width: 100%;
+    text-align: center;
+    background-color: aqua;
+
+}
+
+section{
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+   gap: 20px;
+    background-color: antiquewhite;
+    height: 300px;
+    
+}
+
+@media screen  and (max-width:900px) {
+    section{
+             grid-template-columns: auto auto;
+             
+    }
+    
+}
+@media screen and ( max-width:600px) {
+       section{
+             grid-template-columns: auto;
+    }
+}
+
+/* 
+
+justify content
+start
+center
+end
+space-between
+space-around
+space-evenly
+
+
+
+*/

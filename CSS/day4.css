@@ -1,0 +1,60 @@
+table,th,td{
+    border: 2px solid;
+    padding: 10px;
+    border-collapse: collapse;
+    text-align: center;
+}
+table{
+    width: 100%;
+}
+
+th{
+    background-color: orange;
+}
+tr:nth-child(odd){
+    background-color: gainsboro;
+}
+td:hover{
+    background-color: green;
+    color: white;
+}
+
+/* 
+display
+
+inline
+block
+inline-block
+flex
+grid
+none
+
+
+
+
+
+*/
+
+div{
+    border: 2px solid red;
+    padding: 10px;
+    text-align: center;
+    /* width: 28%;
+    display: inline-block; */
+    margin: 10px;
+    
+}
+
+section{
+    /* display: flex; */
+
+    display: grid;
+    grid-template-columns: auto auto auto;
+}
+
+#box2{
+    background-color: aquamarine;
+    /* display: none; */
+    visibility: hidden;
+}
+

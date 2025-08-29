@@ -1,0 +1,28 @@
+.text-red{
+    color: red;
+}
+.text-blue{
+    color: blue;
+}
+.text-yellow{
+    color: yellow;
+}
+.text-pink{
+    color: pink;
+}
+.bg-red{
+    background-color: red;
+}
+.bg-blue{
+    background-color: blue;
+}
+.bg-yellow{
+    background-color: yellow;
+}
+.bg-pink{
+    background-color: pink;
+}
+
+body{
+    background-color: bisque;
+}

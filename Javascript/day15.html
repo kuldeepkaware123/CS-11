@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .container {
+        border: 2px solid black;
+        padding: 20px;
+        background-color: bisque;
+      }
+
+      .buttons {
+        display: grid;
+        grid-template-columns: auto auto auto auto;
+        gap: 5px;
+      }
+
+      #display {
+        width: 98%;
+        height: 30px;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Calculator</h1>
+
+    <div class="container">
+      <input type="text" id="display" />
+      <div class="buttons">
+        <button onclick="takeinput('+')">+</button>
+        <button onclick="takeinput('-')">-</button>
+        <button onclick="takeinput('*')">*</button>
+        <button>/</button>
+        <button onclick="takeinput(1)">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button onclick="takeinput(5)">5</button>
+        <button>6</button>
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button>0</button>
+        <button onclick="ac()">AC</button>
+        <button onclick="baraber()">=</button>
+      </div>
+    </div>
+
+    <script>
+      let display = document.querySelector("#display");
+
+      function takeinput(a) {
+        display.value += a;
+      }
+
+      function baraber() {
+        let demo = eval(display.value);
+        display.value = demo;
+      }
+
+      function ac() {
+        display.value = "";
+      }
+
+      // let a = "diksha"
+      // let b = 12
+      // let c = true
+      //  b = Boolean(b)
+
+      // console.log(typeof(b));
+    </script>
+  </body>
+</html>

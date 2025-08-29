@@ -1,0 +1,72 @@
+.container{
+    background-image: url(https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/f562aaf4-5dbb-4603-a32b-6ef6c2230136/dh0w8qv-9d8ee6b2-b41a-4681-ab9b-8a227560dc75.jpg/v1/fill/w_1280,h_720,q_75,strp/the_netflix_login_background__canada__2024___by_logofeveryt_dh0w8qv-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzIwIiwicGF0aCI6IlwvZlwvZjU2MmFhZjQtNWRiYi00NjAzLWEzMmItNmVmNmMyMjMwMTM2XC9kaDB3OHF2LTlkOGVlNmIyLWI0MWEtNDY4MS1hYjliLThhMjI3NTYwZGM3NS5qcGciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.LOYKSxIDqfPwWHR0SSJ-ugGQ6bECF0yO6Cmc0F26CQs);
+
+    background-size: cover;
+    height: 500px;
+    position: relative;
+}
+
+.overlay{
+    height: 500px;
+    background-color: rgba(0, 0, 0, 0.333);
+    width: 100%;
+    position: absolute;
+    top: 0px;
+    z-index: 1;
+}
+
+
+header{
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    width: 100%;
+    z-index: 3;
+}
+.mainbox{
+    color: white;
+    text-align: center;
+    position: absolute;
+    top: 30%;
+    left: 20%;
+    z-index: 2;
+}
+
+.box1{
+    background-color: red;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: 5;
+}
+.box2{
+    background-color: green;
+    position: absolute;
+       top: 10px;
+    left: 10px;
+    z-index: 4;
+}
+.box3{
+    background-color: yellow;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 3;
+}
+.box4{
+    background-color: orange;
+    position: absolute;
+    top: 30px;
+    left: 30px;
+}
+.box5{
+background-color:  blue;
+   position: fixed;
+   right: 0px;
+   bottom: 10px;
+}
+
+body{
+    height: 1000px;
+    margin: 0px;
+}

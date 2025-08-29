@@ -1,0 +1,46 @@
+h1{
+    text-align: center;
+}
+
+.head2{
+    color: red;
+    border: 2px solid black;
+}
+
+#para3{
+    border: none;
+}
+
+*{
+    text-align: center;
+}
+
+h1,p,button{
+    background-color:bisque;
+}
+
+/* list ki styling yha se ki ja rhai hai */
+li{
+    text-align: left;
+}
+
+li:nth-child(5){
+    color: red;
+}
+
+/*
+
+
+element  
+class
+id
+universal
+grouping
+
+
+
+
+*/
+
+
+

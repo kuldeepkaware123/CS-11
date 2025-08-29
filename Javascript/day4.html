@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Javascript Oprators</h1>
+
+     num1 = <input type="number" id="num1">
+     <br><br>
+     num2 = <input type="number" id="num2">
+    <br>
+    <br>
+    <button id="btn" onclick="calculate()">Calculate</button>
+    <p id="result">output</p>
+
+    <script>
+       
+       let btn = document.querySelector("#btn")
+       let result = document.querySelector("#result")
+       function calculate(){
+            let num1 = Number(document.querySelector("#num1").value)
+            let num2 = Number(document.querySelector("#num2").value)
+            result.innerHTML = 
+            `
+            ${num1} + ${num2} = ${num1 + num2} <br>
+            ${num1} - ${num2} = ${num1 - num2} <br>
+            ${num1} * ${num2} = ${num1 * num2} <br>
+            ${num1} / ${num2} = ${num1 / num2} <br>
+            ${num1} % ${num2} = ${num1 % num2} <br>
+            `     
+          }
+    </script>
+
+</body>
+</html>

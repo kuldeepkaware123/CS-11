@@ -1,0 +1,22 @@
+/* desktop */
+
+body{
+   background-color: bisque;
+}
+
+/* tab */
+
+@media screen and (max-width:900px) {
+    body{
+        background-color: aquamarine;
+    }
+}
+
+
+/* mobile */
+
+@media screen and (max-width:600px) {
+    body{
+        background-color: aqua;
+    }
+}

@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        section{
+            background-color: antiquewhite;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: auto auto auto;
+            gap: 10px;
+        }
+
+        div{
+            border: 2px solid black;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: rgb(243, 217, 217);
+            text-align: center;
+        }
+
+        img{
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ecommerce Website</h1>
+    
+    <section>
+        <div>
+            <img src="" alt="">
+            <h3>Product Name</h3>
+            <p>Product Description</p>
+            <h4>Price : ₹<span>200</span></h4>
+        </div>
+        <div>
+            <img src="" alt="">
+            <h3>Product Name</h3>
+            <p>Product Description</p>
+            <h4>Price : ₹<span>200</span></h4>
+        </div>
+        <div>
+            <img src="" alt="">
+            <h3>Product Name</h3>
+            <p>Product Description</p>
+            <h4>Price : ₹<span>200</span></h4>
+        </div>
+    </section>
+
+    <script>
+
+        let product1 = {
+            pimg:"https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/n/l/u/-original-imah2fjd7wfd9ksh.jpeg?q=70",
+            pname : "Vivo",
+            pdesc : "5GB 256GB",
+            pprice : 15000
+        }
+        let product2 = {
+            pimg:"https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/n/l/u/-original-imah2fjd7wfd9ksh.jpeg?q=70",
+            pname : "Oppo",
+            pdesc : "4GB 64GB",
+            pprice : 12000
+        }
+        let product3 = {
+            pimg:"https://rukminim2.flixcart.com/image/312/312/xif0q/mobile/n/l/u/-original-imah2fjd7wfd9ksh.jpeg?q=70",
+            pname : "Samsung",
+            pdesc : "2GB 32GB",
+            pprice : 8000
+        }
+
+        let pname = document.querySelectorAll("h3");
+        let pdesc = document.querySelectorAll("p")
+        let pprice = document.querySelectorAll("span")
+        let pimg = document.querySelectorAll("img")
+        
+
+        pimg[0].src = product1.pimg
+        pimg[1].src = product2.pimg
+        pimg[2].src = product3.pimg
+        pname[0].innerHTML = product1.pname
+        pname[1].innerHTML = product2.pname
+        pname[2].innerHTML = product3.pname
+        pdesc[0].innerHTML = product1.pdesc
+        pdesc[1].innerHTML = product2.pdesc
+        pdesc[2].innerHTML = product3.pdesc
+        pprice[0].innerHTML = product1.pprice
+        pprice[1].innerHTML = product2.pprice
+        pprice[2].innerHTML = product3.pprice
+    </script>
+
+
+</body>
+</html>

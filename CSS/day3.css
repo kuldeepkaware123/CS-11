@@ -1,0 +1,52 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bytesized&family=Dancing+Script:wght@400..700&family=Noto+Sans+Tagalog&display=swap');
+
+
+h1{
+    color: red;
+    /* text-decoration: overline  underline; */
+    text-decoration-color: blue red;
+    text-decoration-thickness: 1px;
+    text-decoration-style: double;
+    text-shadow: 0px 0px 5px blue;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+p{
+    /* text-align: right; */
+    text-transform: capitalize;
+  font-family: "Dancing Script", cursive;
+  color: blue;
+
+  font-size: 20px;
+  font-weight: bold;
+
+
+}
+
+a{
+    text-decoration: none;
+    padding: 0px 10px;
+}
+
+/* 
+text formatting
+
+text-color -> color name ya hexcode
+text-alignment-> left right center bottom
+text-decoration -> overline line-throw underline none
+text-tranformation -> uppercase lowercase capitilize
+text-shadow -> horizental vertical blur color
+
+*/
+
+i{
+    font-size: 50px;
+}
+.fa-square-snapchat{
+    color: rgb(247, 234, 4) ;
+}
+.fa-youtube{
+    color: red;
+}
+

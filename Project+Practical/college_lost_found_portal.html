@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Connect - Lost & Found Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            background: white;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* Post Section */
+        .post-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .post-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Items Grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .item-image {
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .item-info {
+            padding: 1.5rem;
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .item-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .item-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-lost {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-found {
+            background: #d1edff;
+            color: #004085;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .stars {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 3rem auto 0;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .post-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .slide-up {
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideUp 0.8s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">🎓 Campus Connect</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#post">Post Item</a></li>
+                <li><a href="#lost-items">Lost Items</a></li>
+                <li><a href="#found-items">Found Items</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1>Lost Something? Found Something?</h1>
+                <p>Your campus-wide Lost & Found portal - connecting students to reunite with their belongings</p>
+                <div class="cta-buttons">
+                    <a href="#post" class="btn btn-primary">Report Lost Item</a>
+                    <a href="#post" class="btn btn-secondary">Report Found Item</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section">
+        <div class="container">
+            <h2 class="section-title slide-up">How It Works</h2>
+            <div class="steps">
+                <div class="step slide-up">
+                    <div class="step-icon">📝</div>
+                    <h3>Post Details</h3>
+                    <p>Describe your lost or found item with details like location, date, and description</p>
+                </div>
+                <div class="step slide-up">
+                    <div class="step-icon">🔍</div>
+                    <h3>Browse Listings</h3>
+                    <p>Search through recent lost and found items posted by other students</p>
+                </div>
+                <div class="step slide-up">
+                    <div class="step-icon">🤝</div>
+                    <h3>Connect & Retrieve</h3>
+                    <p>Contact the poster directly and arrange to return or collect your item</p>
+                </div>
+                <div class="step slide-up">
+                    <div class="step-icon">✨</div>
+                    <h3>Happy Reunion</h3>
+                    <p>Successfully reunite with your belongings and help build a caring campus community</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Post Section -->
+    <section id="post" class="section">
+        <div class="container">
+            <h2 class="section-title">Post Lost or Found Item</h2>
+            <div class="post-section">
+                <div class="post-form">
+                    <h3 style="margin-bottom: 1.5rem; color: #667eea;">📋 Item Details</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="item-type">Item Type</label>
+                            <select id="item-type" required>
+                                <option value="">Select type...</option>
+                                <option value="lost">Lost Item</option>
+                                <option value="found">Found Item</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-name">Item Name</label>
+                            <input type="text" id="item-name" placeholder="e.g., iPhone 13, Blue Backpack" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" required>
+                                <option value="">Select category...</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="books">Books & Stationery</option>
+                                <option value="keys">Keys</option>
+                                <option value="cards">ID Cards/Credit Cards</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="e.g., Library 2nd Floor, Engineering Building" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" rows="4" placeholder="Provide detailed description, color, brand, any distinguishing features..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact">Contact Information</label>
+                            <input type="text" id="contact" placeholder="Your phone number or email" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Post Item</button>
+                    </form>
+                </div>
+                <div class="post-form">
+                    <h3 style="margin-bottom: 1.5rem; color: #667eea;">💡 Tips for Better Results</h3>
+                    <div style="space-y: 1rem;">
+                        <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px; margin-bottom: 1rem;">
+                            <h4 style="color: #333; margin-bottom: 0.5rem;">📸 Add Photos (Coming Soon)</h4>
+                            <p style="color: #666; font-size: 0.9rem;">Photos increase the chances of successful reunions by 80%</p>
+                        </div>
+                        <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px; margin-bottom: 1rem;">
+                            <h4 style="color: #333; margin-bottom: 0.5rem;">📍 Be Specific About Location</h4>
+                            <p style="color: #666; font-size: 0.9rem;">Include building name, floor, and nearby landmarks</p>
+                        </div>
+                        <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px; margin-bottom: 1rem;">
+                            <h4 style="color: #333; margin-bottom: 0.5rem;">🔍 Detailed Description</h4>
+                            <p style="color: #666; font-size: 0.9rem;">Include color, brand, size, and unique features</p>
+                        </div>
+                        <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                            <h4 style="color: #333; margin-bottom: 0.5rem;">⚡ Quick Response</h4>
+                            <p style="color: #666; font-size: 0.9rem;">Check your messages regularly for faster connections</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lost Items -->
+    <section id="lost-items" class="section">
+        <div class="container">
+            <h2 class="section-title">Recently Lost Items</h2>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-image">📱</div>
+                    <div class="item-info">
+                        <h3 class="item-title">iPhone 13 Pro - Space Gray</h3>
+                        <div class="item-meta">Lost on Dec 15 • Library Building</div>
+                        <p style="color: #666; margin-bottom: 1rem;">Lost near the study area on 2nd floor. Has a clear case with stickers.</p>
+                        <span class="item-status status-lost">Lost</span>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Contact Sarah</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-image">🎒</div>
+                    <div class="item-info">
+                        <h3 class="item-title">Blue Nike Backpack</h3>
+                        <div class="item-meta">Lost on Dec 14 • Cafeteria</div>
+                        <p style="color: #666; margin-bottom: 1rem;">Dark blue Nike backpack with laptop and textbooks inside.</p>
+                        <span class="item-status status-lost">Lost</span>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Contact Mike</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-image">🔑</div>
+                    <div class="item-info">
+                        <h3 class="item-title">Dorm Room Keys</h3>
+                        <div class="item-meta">Lost on Dec 13 • Sports Complex</div>
+                        <p style="color: #666; margin-bottom: 1rem;">Set of 3 keys with a red keychain. Building C dorm keys.</p>
+                        <span class="item-status status-lost">Lost</span>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Contact Emma</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Found Items -->
+    <section id="found-items" class="section">
+        <div class="container">
+            <h2 class="section-title">Recently Found Items</h2>
+            <div class="items-grid">
+                <div class="item-card">
+                    <div class="item-image">💳</div>
+                    <div class="item-info">
+                        <h3 class="item-title">Student ID Card</h3>
+                        <div class="item-meta">Found on Dec 15 • Engineering Building</div>
+                        <p style="color: #666; margin-bottom: 1rem;">Found near the main entrance. Name starts with 'A'. Contact to verify identity.</p>
+                        <span class="item-status status-found">Found</span>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Contact James</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-image">🕶️</div>
+                    <div class="item-info">
+                        <h3 class="item-title">Ray-Ban Sunglasses</h3>
+                        <div class="item-meta">Found on Dec 14 • Parking Lot B</div>
+                        <p style="color: #666; margin-bottom: 1rem;">Black Ray-Ban sunglasses found near the bike racks.</p>
+                        <span class="item-status status-found">Found</span>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Contact Lisa</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="item-card">
+                    <div class="item-image">📚</div>
+                    <div class="item-info">
+                        <h3 class="item-title">Calculus Textbook</h3>
+                        <div class="item-meta">Found on Dec 12 • Mathematics Building</div>
+                        <p style="color: #666; margin-bottom: 1rem;">"Advanced Calculus" textbook with notes inside. Found in room 201.</p>
+                        <span class="item-status status-found">Found</span>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Contact Alex</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="testimonial-avatar">JD</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"I lost my laptop charger and found it within 2 hours using this portal! The person who found it was so helpful. This platform is a lifesaver!"</p>
+                    <strong>- John Doe, Computer Science</strong>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-avatar">SM</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Found someone's wallet and was able to return it the same day. It feels great to help fellow students. Campus Connect makes it so easy!"</p>
+                    <strong>- Sarah Miller, Business</strong>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-avatar">RJ</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Lost my room keys during finals week. Someone posted them here and I got them back before my exam. Couldn't be more grateful!"</p>
+                    <strong>- Robert Johnson, Engineering</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email Address</label>
+                        <input type="email" id="contact-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-subject">Subject</label>
+                        <select id="contact-subject" required>
+                            <option value="">Select subject...</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="technical">Technical Issue</option>
+                            <option value="suggestion">Suggestion</option>
+                            <option value="report">Report Problem</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Campus Connect</h3>
+                    <p>Making campus life easier, one lost item at a time.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#post">Post Item</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <a href="#">Electronics</a>
+                    <a href="#">Clothing</a>
+                    <a href="#">Books</a>
+                    <a href="#">Accessories</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <a href="#">Help Center</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Report Issue</a>
+                </div>
+            </div>
+            <hr style="border: none; height: 1px; background: #555; margin: 2rem 0;">
+            <p>&copy; 2024 Campus Connect Lost & Found Portal. Made with ❤️ for students.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handlers
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you! Your form has been submitted successfully. In a real application, this would be processed by the server.');
+            });
+        });
+
+        // Contact buttons for items
+        document.quer

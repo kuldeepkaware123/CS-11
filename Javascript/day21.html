@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Portfolio</h1>
+
+   <button onclick="skillshow()">Skill</button>
+   <button onclick="projectshow()">Projects</button>
+   <h2 id="title">Title</h2>
+   <ul id="skill">
+       <li>HTML</li>
+       <li>CSS</li>
+       <li>JS</li>
+   </ul>
+   <ul id="project">
+       <li>Project 1</li>
+       <li>Project 2</li>
+       <li>Project 3</li>
+   </ul>
+
+<script>
+    let skill = document.querySelector("#skill")
+    let project = document.querySelector("#project")
+    let title = document.querySelector("#title")
+
+    function skillshow(){
+        title.innerHTML = "Skills"
+        skill.style.display = "block"
+        project.style.display = "none"
+    }
+    function projectshow(){
+        title.innerHTML = "Projects"
+
+        skill.style.display = "none"
+        project.style.display = "block"
+    }
+</script>
+</body>
+</html>

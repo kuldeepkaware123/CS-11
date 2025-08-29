@@ -1,0 +1,17 @@
+div{
+    border: 5px groove red;
+    width: fit-content;
+    text-align: center;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: auto;
+    
+
+}
+/* 
+img{
+    height: 100px;
+    width: 100px;
+    borde-radius: 50%;
+    objec0t-fit: cover;
+} */

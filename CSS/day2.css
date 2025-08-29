@@ -1,0 +1,54 @@
+div{
+    border-width:5px;
+    border-style: groove;
+    border-color:red;
+    border-radius: 20px 0px;
+    /* border: 5px double red; */
+    height: 250px;
+    width: 300px;
+    text-align: center;
+    padding: 20px;
+    margin: 30px;
+
+    /* horizental vertical blur spread color */
+}
+
+div:hover{
+        box-shadow: 0px 0px 5px 5px red;
+
+}
+
+img{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 5px solid red;
+    border-color: red yellow;
+
+}
+
+/* 
+
+one -> all side
+two -> top-bottom left-right
+three -> top left-right bottom
+four ->  top right bottom left
+
+
+padding -> box k ander ki space
+
+margin -> box k bahar ki space
+
+
+*/
+
+section{
+    display: flex;
+}
+.btn{
+    padding: 10px 20px;
+    background-color: red;
+    color: white;
+    border-radius: 20px;
+}
+

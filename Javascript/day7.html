@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Day 7</h1>
+    <p>1 to 5 guess the number</p>
+    <input id="inputnum" type="number">
+    <button onclick="battinggame()">Play</button>
+    <p id="result">output</p>
+    <div>
+        User number : <span id="user"></span>
+        <br>
+        Computer number : <span id="computer"></span>
+        <br>
+        Coins : <span id="score">100</span>
+    </div>
+
+    <script>
+        //  let num = 45.176708790809809;
+
+
+        //  num = Math.round(num) -> .5 se km (piche) .5 se jyada (aage)
+        //  num = Math.ceil(num) -> ek aage
+        //  num = Math.floor(num) -> ek piche
+        //  num = Math.trunc(num) -> only point k phle wala part
+
+        // num = Math.ceil(Math.random() * 5)
+        
+
+        // console.log(num);
+
+        let inputnum = document.querySelector("#inputnum")
+        let result = document.querySelector("#result")
+        let user = document.querySelector("#user")
+        let computer = document.querySelector("#computer")
+        let score = document.querySelector("#score")
+
+        let coins = 100; 
+
+      function battinggame(){
+       
+        
+        let userinput = Number(inputnum.value);
+
+        let computerinput = Math.ceil(Math.random() * 5)
+
+        user.innerHTML = userinput;
+        computer.innerHTML = computerinput;
+
+        if (userinput == computerinput) {
+            result.innerHTML = "Winner"
+            coins += 10;
+        } else {
+            result.innerHTML = "Try again"
+            coins -= 10;
+        }
+        score.innerHTML = coins;
+        inputnum.value = ""
+
+      }
+
+         
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Day 17</h1>
+
+    <button onclick="abc(1)">1</button>
+    <button onclick="abc(2)">2</button>
+    <button onclick="abc(3)">3</button>
+    <button onclick="abc(4)">4</button>
+
+    <script>
+
+
+        let title = document.querySelector("h1")
+
+        function Hindi(){
+            title.innerHTML = "हिंदी"
+        }
+        function English(){
+            title.innerHTML = "English"
+        }
+        function Tamil(){
+            title.innerHTML = "தமிழ்"
+        }
+
+      function abc(a){
+        // console.log(a);
+        
+          switch (a) {
+            case 1:
+                 Hindi()
+                break;
+            case 2:
+                 English()
+                
+                break;
+            case 3:
+                 Tamil()
+                break;
+        
+            default:
+                alert("Invalid input!!");
+                
+
+                break;
+        }
+      }
+         
+        
+
+        
+              
+    </script>
+
+
+</body>
+</html>
